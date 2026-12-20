@@ -1,0 +1,2 @@
+"""PyWebView frontend."""
+

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ugocraft"
+version = "0.1.0"
+description = "Convert video files into compact animated GIFs"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["pywebview>=6,<7"]
+build = ["pyinstaller>=6.15,<7"]
+
+[project.scripts]
+ugocraft = "ugocraft.cli.main:main"
+ugocraft-gui = "ugocraft.gui.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"ugocraft.gui" = [
+    "assets/*.ico",
+    "assets/*.png",
+    "web/*.html",
+    "web/*.css",
+    "web/*.js",
+    "web/*.png",
+]
+

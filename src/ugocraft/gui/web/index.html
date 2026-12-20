@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UgoCraft</title>
+    <link rel="icon" href="app-icon.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header id="app-header" class="hero">
+        <div class="brand-mark" aria-hidden="true"><img src="app-icon.png" alt=""></div>
+        <div class="hero-copy">
+          <div class="eyebrow">VIDEO TO ANIMATED GIF</div>
+          <h1>UgoCraft</h1>
+          <p>動画の動きを、軽やかなGIFへ。</p>
+        </div>
+        <div id="version" class="version"></div>
+        <button
+          id="toggle-header"
+          class="hero-toggle"
+          type="button"
+          aria-controls="app-header"
+          aria-expanded="true"
+          title="ヘッダーを折りたたむ"
+        ><span aria-hidden="true">▲</span></button>
+      </header>
+
+      <section id="message" class="message hidden" role="alert">
+        <div>
+          <strong id="message-title"></strong>
+          <p id="message-body"></p>
+          <details id="message-details-wrap" class="hidden">
+            <summary>詳細</summary>
+            <pre id="message-details"></pre>
+          </details>
+        </div>
+        <button id="dismiss-message" class="icon-button" type="button" aria-label="閉じる">×</button>
+      </section>
+
+      <div class="workspace">
+        <div class="editor-column">
+      <section class="card file-card">
+        <div class="section-heading">
+          <span class="step">01</span>
+          <div>
+            <h2>ファイル</h2>
+            <p>変換する動画と保存先を選びます。</p>
+          </div>
+        </div>
+
+        <div id="input-drop-zone" class="file-row drop-zone">
+          <label for="input-path">入力動画</label>
+          <div class="path-control">
+            <input id="input-path" type="text" placeholder="動画ファイルを選択" spellcheck="false">
+            <button id="select-input" class="secondary-button" type="button">選択</button>
+          </div>
+          <span class="drop-note">動画ファイルをここへドラッグ＆ドロップ</span>
+        </div>
+        <div class="file-row">
+          <label for="output-path">出力GIF</label>
+          <div class="path-control">
+            <input id="output-path" type="text" placeholder="保存先を選択" spellcheck="false">
+            <button id="select-output" class="secondary-button" type="button">選択</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card settings-card">
+        <div class="section-heading">
+          <span class="step">02</span>
+          <div>
+            <h2>変換設定</h2>
+            <p>プリセットを選ぶか、各項目を調整できます。</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="field field-wide">
+            <label for="preset">プリセット</label>
+            <select id="preset"></select>
+          </div>
+          <div class="field">
+            <label for="scale">元サイズ比 <span>%</span></label>
+            <input id="scale" type="number" min="1" max="100" step="1">
+          </div>
+          <div class="field">
+            <label for="width">幅指定 <span>px・空欄で自動</span></label>
+            <input id="width" type="number" min="64" max="1920" step="1" placeholder="自動">
+          </div>
+          <div class="field">
+            <label for="fps">FPS</label>
+            <input id="fps" type="number" min="1" max="20" step="0.1">
+          </div>
+          <div class="field">
+            <label for="colors">色数</label>
+            <input id="colors" type="number" min="16" max="256" step="1">
+          </div>
+          <div class="field">
+            <label for="max-frames">最大フレーム</label>
+            <input id="max-frames" type="number" min="1" max="500" step="1">
+          </div>
+          <div class="field">
+            <label for="start">開始 <span>秒</span></label>
+            <input id="start" type="number" min="0" step="0.1" value="0">
+          </div>
+          <div class="field">
+            <label for="duration">長さ <span>秒・空欄で末尾まで</span></label>
+            <input id="duration" type="number" min="0.1" step="0.1" placeholder="自動">
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input id="overwrite" type="checkbox">
+          <span class="check-box" aria-hidden="true"></span>
+          既存のGIFを上書きする
+        </label>
+      </section>
+
+        </div>
+        <aside class="result-column">
+
+      <section class="card output-card">
+        <div class="preview-panel">
+          <div class="preview-frame">
+            <img id="video-preview" class="hidden" alt="入力動画のプレビュー">
+            <div id="preview-placeholder" class="preview-placeholder">
+              動画を選択するとプレビューが表示されます。
+            </div>
+          </div>
+          <div class="preview-caption">
+            <strong id="preview-name">入力動画</strong>
+            <span id="preview-meta">未選択</span>
+          </div>
+        </div>
+
+        <div class="plan-panel">
+          <div class="plan-title">
+            <span class="status-dot"></span>
+            <span>変換プラン</span>
+          </div>
+          <div id="plan-placeholder" class="plan-placeholder">動画を選択すると、ここに変換内容が表示されます。</div>
+          <div id="plan-content" class="plan-content hidden">
+            <div><span>入力</span><strong id="plan-input">—</strong></div>
+            <div><span>出力</span><strong id="plan-output">—</strong></div>
+            <div><span>フレーム</span><strong id="plan-frames">—</strong></div>
+            <div><span>長さ</span><strong id="plan-duration">—</strong></div>
+          </div>
+          <ul id="plan-warnings" class="warnings hidden"></ul>
+        </div>
+
+        <div id="progress-panel" class="progress-panel hidden">
+          <div class="progress-labels">
+            <span id="progress-phase">準備中</span>
+            <strong id="progress-percent">0%</strong>
+          </div>
+          <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+        </div>
+
+        <div class="actions">
+          <button id="cancel-button" class="cancel-button hidden" type="button">キャンセル</button>
+          <button id="open-button" class="secondary-button hidden" type="button">GIFを開く</button>
+          <button id="convert-button" class="primary-button" type="button" disabled>
+            <span>GIFを作成</span><span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+        </aside>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
