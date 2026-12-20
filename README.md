@@ -3,6 +3,11 @@
 UgoCraftは、動画ファイルをアニメーションGIFへ変換するアプリケーションです。
 PyWebView製のGUIとCLIの両方を利用できます。
 
+[**Download v0.1.0 for Windows (x64)**](https://github.com/led-mirage/UgoCraft/releases/download/v0.1.0/UgoCraft-v0.1.0-windows-x64.zip)  
+GUI版とCLI版を同梱しています。FFmpeg／ffprobeは別途必要です。
+
+![UgoCraft GUI](docs/images/ugocraft-gui.png)
+
 ## 主な機能
 
 - 動画ファイルの選択・ドラッグ＆ドロップ
